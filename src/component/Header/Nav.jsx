@@ -1,8 +1,14 @@
 import { GrUserManager } from "react-icons/gr";
 import { FaRegHeart } from "react-icons/fa";
 import { FiShoppingCart } from "react-icons/fi";
+import { NavLink } from "react-router-dom";
 
 export const Nav = () => {
+
+    
+
+
+
   return (
     <nav className="flex items-center justify-between px-8 py-4 shadow-md bg-white">
       
@@ -21,19 +27,19 @@ export const Nav = () => {
       </div>
 
       {/* Icons */}
-      <ul className="flex items-center gap-6 text-2xl text-gray-700">
-        <li className="cursor-pointer hover:text-black transition">
+      <div className="flex items-center gap-6 text-2xl text-gray-700">
+        <NavLink to={'/loginPage'} className="cursor-pointer hover:text-black transition">
           <GrUserManager />
-        </li>
+        </NavLink>
 
-        <li className="cursor-pointer hover:text-red-500 transition">
+        <NavLink to={'/wishListPage'}  className="cursor-pointer hover:text-red-500 transition">
           <FaRegHeart />
-        </li>
-
-        <li className="cursor-pointer hover:text-green-600 transition">
+        </NavLink>
+ 
+        <NavLink to={'/cartPage'} className="cursor-pointer hover:text-green-600 transition">
           <FiShoppingCart />
-        </li>
-      </ul>
+        </NavLink>
+      </div>
       
     </nav>
   );

@@ -23,7 +23,7 @@ export const HeroHome = () => {
 
    const interval  = setInterval(()=>{
    setCurrentIndex((prev)=>(prev + 1) % heroData.length)
-  },3000);
+  },4000);
     
     return ()=> clearInterval(interval);
 

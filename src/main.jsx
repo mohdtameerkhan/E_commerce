@@ -4,6 +4,7 @@ import App from "./App";
 
 
 
+
 async function enableMocking() {
   if (import.meta.env.DEV) {
     const { worker } = await import("./mocks/browser");

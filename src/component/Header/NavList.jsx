@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getNavList } from "../../api/NavList";
+import { NavLink } from "react-router-dom";
 
 export const NavList = () => {
   const [navList, setNavList] = useState([]);
@@ -12,7 +13,7 @@ export const NavList = () => {
 
     fetchData();
   }, []);
-
+// we could-----------
   const colors = [
     "bg-red-100 text-red-600",
     "bg-orange-100 text-orange-600",
@@ -24,10 +25,12 @@ export const NavList = () => {
   ];
 
   return (
-    <nav className="bg-white shadow-sm border-b sticky top-0 z-50">
-      <ul className="max-w-7xl mx-auto flex items-center justify-center gap-4 px-6 py-4 overflow-x-auto scrollbar-hide">
-        {navList.map((item, index) => (
-          <li
+    <nav className="bg-white shadow-sm border-b sticky top-0 z-50 ">
+      <div className="max-w-7xl mx-auto flex items-center justify-center gap-4 px-6 py-4 overflow-x-auto scrollbar-hide">
+        {navList?.map((item, index) => (
+          <NavLink
+           to={`/categories/${item.slug}`}
+            //to={item.slug}
             key={item.id}
             className={`
               cursor-pointer whitespace-nowrap
@@ -39,9 +42,10 @@ export const NavList = () => {
             `}
           >
             {item.name}
-          </li>
+          </NavLink>
+          
         ))}
-      </ul>
+      </div>
     </nav>
   );
 };
