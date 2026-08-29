@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { NavList } from "../../component/Header/NavList";
 import { categoryApiData } from "../../api/getCategory/categoryApiData";
 
 export const CategoryPage = () => {
@@ -26,7 +25,6 @@ export const CategoryPage = () => {
 
   return (
     <div className="bg-gray-50 min-h-screen">
-      <NavList />
 
       {/* HERO BANNERS */}
       <div className="px-4 py-6">

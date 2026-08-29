@@ -33,7 +33,7 @@ export const handlers = [
         },
       ],
 
-      languages: ["English", "Arabic"],
+      languages: ["English", " हिंदी"],
       currencies: ["USD", "KD"],
     });
   }),

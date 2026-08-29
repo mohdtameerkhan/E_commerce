@@ -9,7 +9,7 @@ export const categoryData = {
     ],
 
     sections: [
-      { id: 1, name: "Jeans",    slug: "jeans",  img:'/public/men/m_c_4.jpg' },
+      { id: 1, name: "Jeans",    slug: "jeans",  img:'/men/m_C_4.jpg' },
       { id: 2, name: "T-Shirts", slug: "tshirts",  img:'/men/m_c_1.jpg'},
       { id: 3, name: "Shirts", slug: "shirts",  img:'/men/m_c_5.jpg' },
       { id: 4, name: "Shoes", slug: "shoes",  img:'/men/m_c_2.jpg'},
@@ -32,9 +32,9 @@ export const categoryData = {
     category: { id: 2, name: "Women", slug: "women" },
 
     banners: [
-      { id: 1, title: "Women's Collection", subtitle: "Flat 40% Off" },
-      { id: 2, title: "New Season", subtitle: "Latest Fashion" },
-      { id: 3, title: "Exclusive Deals", subtitle: "Limited Time" },
+      { id: 1, title: "Women's Collection", img:"/women/download (3).jpg", },
+      { id: 2, title: "New Season", img:"/women/Website banner ideas_ fashion outfits inspiration_ dusty pink_ Banner ideas_ Outfit ideas.jpg", },
+      { id: 3, title: "Exclusive Deals", img:"/women/Pehrwaas Studio.jpg", },
     ],
 
     sections: [
@@ -60,9 +60,9 @@ export const categoryData = {
     category: { id: 3, name: "Kids", slug: "kids" },
 
     banners: [
-      { id: 1, title: "Kids Fashion", subtitle: "Cute & Comfortable" },
-      { id: 2, title: "Play Time", subtitle: "New Collection" },
-      { id: 3, title: "Discount Zone", subtitle: "Up to 60% Off" },
+      { id: 1, title: "Kids Fashion", img:"/kids/XYH _ 2022 Summer Collection夏の新作がお得.jpg" },
+      { id: 2, title: "Play Time", img:"/kids/download (1).jpg" },
+      { id: 3, title: "Discount Zone", img:"/kids/Bannière de la semaine des enfants en rendu 3d pour une campagne de marketing au Brésil en portugais _ PSD Premium.webp" },
     ],
 
     sections: [
@@ -82,8 +82,8 @@ export const categoryData = {
     category: { id: 4, name: "Electronics", slug: "electronics" },
 
     banners: [
-      { id: 1, title: "Electronics Sale", subtitle: "Best Deals Today" },
-      { id: 2, title: "Smart Devices", subtitle: "Latest Gadgets" },
+      { id: 1, title: "Electronics Sale", img:"/electronics/download (2).webp" },
+      { id: 2, title: "Smart Devices", img:"/electronics/download (1).webp" },
     ],
 
     sections: [
@@ -110,8 +110,8 @@ export const categoryData = {
     category: { id: 5, name: "Beauty", slug: "beauty" },
 
     banners: [
-      { id: 1, title: "Glow Up Sale", subtitle: "Beauty Essentials" },
-      { id: 2, title: "Skincare Deals", subtitle: "Up to 50% Off" },
+      { id: 1, title: "Glow Up Sale", img:"/beauty/Summer Collection.webp" },
+      
     ],
 
     sections: [

@@ -1,9 +1,21 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../Schema/LoginSchema";
+import { loginUser } from "../../services/authService";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { useLocation, useNavigate } from "react-router-dom";
+//import { useNavigate } from "react-router-dom";
 
 
 export const LoginForm = () => {
+const {login} = useContext(AuthContext)
+const[error] = useState('')
+
+const location = useLocation();
+const navigate = useNavigate();
+
+
   const {
     register,
     handleSubmit,
@@ -12,8 +24,21 @@ export const LoginForm = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = (data) => {
-    console.log(data);
+
+///////////// send credential to the login api////////////////
+  const onSubmit = async (data) => {
+ try{
+   const res =  await loginUser(data)
+   login(res.data.data)
+  //  navigate('/user')
+  // const redirectTo = location.state?.from || "/userProfile";
+  const redirectTo = location.state?.from || "/";
+  navigate(redirectTo, { replace: true });
+ }
+catch(error){
+  console.log("STATUS:", error.response?.status);
+  console.log("DATA:", error.response?.data);
+}
   };
 
   return (
@@ -80,9 +105,11 @@ export const LoginForm = () => {
       </div>
 
       {/* Submit Button */}
+      {error}
       <button
         type="submit"
-        className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+      
+        className="w-full bg-blue-600 cursor-pointer text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300"
       >
         Login
       </button>

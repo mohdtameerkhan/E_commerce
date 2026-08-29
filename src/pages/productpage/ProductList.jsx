@@ -1,41 +1,42 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getProductList } from "../../api/products/productList";
+
+
+
 
 export const ProductList = () => {
   const { slug, section } = useParams();
-
   const [productList, setProductList] = useState([]);
-
+  
   useEffect(() => {
     const getList = async () => {
-      const res = await getProductList(slug, section);
-
-      setProductList(res?.data || []);
-      console.log(res?.data)
+    const res = await getProductList(slug, section);
+    setProductList(res?.data || []);
+      //console.log(res?.data)
     };
-
+    
     getList();
   }, [slug, section]);
 
-
-
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-6">
+     
       <h1 className="text-2xl font-bold capitalize mb-6">
         {section}
       </h1>
        
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div  className="grid grid-cols-2 md:grid-cols-4 gap-5">
         {productList.map((product) => (
-          <div
-            key={product.id}
-            className="bg-white rounded-xl shadow-sm hover:shadow-md transition overflow-hidden"
+          <Link
+          to={`/product/${product.id}`}
+           key={product.id}
+            className="bg-amber-50 rounded-xl shadow-sm hover:shadow-md transition overflow-hidden"
           >
             {/* Product Image */}
             <div className="h-56 bg-gray-100">
               <img
-                src={product.images[0]}
+                src={product.images}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
@@ -80,16 +81,12 @@ export const ProductList = () => {
 
               {/* Actions */}
               <div className="mt-4 flex gap-2">
-                <button className="flex-1 bg-black text-white py-2 rounded-lg text-sm">
-                  Add to Cart
-                </button>
-
                 <button className="px-3 border rounded-lg">
                   ❤️
                 </button>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

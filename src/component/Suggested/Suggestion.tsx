@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { getSuggestionapi } from "../../api/suggestion/suggestion";
+import { Suggestionres } from "../../types/suggestiontype";
+
 
 export const Suggestion = () => {
-  const [suggestdata, setSuggestdata] = useState([]);
+  const [suggestdata, setSuggestdata] = useState<Suggestionres[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
       const data = await getSuggestionapi();
-      setSuggestdata(data.data.suggestion);
+      setSuggestdata(data.suggestion);
     };
 
     fetchData();

@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
+
+import {fridaySaleItem} from '../../types/fridaytype'
 import { getFridayapi } from "../../api/fsale/fridaysale";
 
 export const FridaySale = () => {
-  const [fridata, setFriData] = useState([]);
+
+  const [fridata, setFriData] = useState<fridaySaleItem[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await getFridayapi();
-      setFriData(response.data.fridaySale);
+      const data = await getFridayapi();
+      //console.log(data)
+      setFriData(data?.fridaySale);
     };
 
     fetchData();

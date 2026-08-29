@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { getHeroApi } from "../../api/heroApi/hero";
+import {Hero} from '../../types/hero'
 
 export const HeroHome = () => {
-  const [heroData, setHeroData] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [heroData, setHeroData] = useState<Hero[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
  
 
   useEffect(() => {
     const fetchData = async () => {
-      const data = await getHeroApi();
-      setHeroData(data?.data?.hero || []);
+      const response = await getHeroApi();
+      //console.log(response.hero)
+      setHeroData(response.hero);
     };
 
     fetchData();
